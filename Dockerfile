@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 FROM debian:bullseye-slim@sha256:70509c95d1857a3704c0a5d92ee2e0adac95f612a9386889d70760bfd7c1ebba AS build
 ARG SOURCE_COMMIT=86ce52719380aba352536a6a56948e929a3354a2
-ARG SOURCE_ARCHIVE_SHA256=0496a9ae8e513113f50ab6ef9ca30d644da9fa64fd54439a23735eafd66e0a276
+ARG SOURCE_ARCHIVE_SHA256=496a9ae8e513113f50ab6ef9ca30d644da9fa64fd54439a23735eafd66e0a276
 ARG MAKE_JOBS=2
 ENV DEBIAN_FRONTEND=noninteractive
 RUN rm -f /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources \
