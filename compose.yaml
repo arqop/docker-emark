@@ -1,0 +1,23 @@
+services:
+  emark-coind:
+    image: ghcr.io/arqop/emark:v2.1.2.0
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    cpus: 0.75
+    mem_limit: 1g
+    user: "10001:10001"
+    command: ["-datadir=/home/emark/.eMark", "-conf=/home/emark/.eMark/eMark.conf", "-daemon=0", "-printtoconsole"]
+    ports: ["4555:4555/tcp"]
+    volumes:
+      - type: bind
+        source: ./emark-data
+        target: /home/emark/.eMark
+        bind: {create_host_path: false}
+    healthcheck:
+      test: ["CMD", "eMarkd", "-datadir=/home/emark/.eMark", "-conf=/home/emark/.eMark/eMark.conf", "getinfo"]
+      interval: 30s
+      timeout: 10s
+      retries: 6
+      start_period: 2m
+    logging: {driver: local}
