@@ -1,5 +1,8 @@
 services:
   emark-coind:
+    networks:
+      emark_rpc_backend:
+        ipv4_address: 10.240.36.2
     image: ghcr.io/arqop/emark:v2.1.2.0
     platform: linux/amd64
     restart: unless-stopped
@@ -15,9 +18,17 @@ services:
         target: /home/emark/.eMark
         bind: {create_host_path: false}
     healthcheck:
-      test: ["CMD", "eMarkd", "-datadir=/home/emark/.eMark", "-conf=/home/emark/.eMark/eMark.conf", "getinfo"]
+      test: ["CMD", "eMarkd", "-datadir=/home/emark/.eMark", "-conf=/home/emark/.eMark/eMark.conf", "-rpcconnect=10.240.36.2", "getblockcount"]
       interval: 30s
-      timeout: 10s
-      retries: 6
-      start_period: 2m
+      timeout: 60s
+      retries: 10
+      start_period: 30m
     logging: {driver: local}
+
+networks:
+  emark_rpc_backend:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: "10.240.36.0/24"
