@@ -11,7 +11,7 @@ RUN rm -f /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /tmp
 RUN curl --fail --show-error --location --retry 3 "https://codeload.github.com/arqop/eMark/tar.gz/$SOURCE_COMMIT" -o source.tar.gz \
- && echo "$SOURCE_ARCHIVE_SHA256  source.tar.gz" | sha256sum --check --strict \
+ && printf '%s  source.tar.gz\n' "$SOURCE_ARCHIVE_SHA256" | tr -d '\r' | sha256sum --check --strict \
  && mkdir source && tar -xzf source.tar.gz -C source --strip-components=1
 WORKDIR /tmp/source/src
 RUN sed -i \
