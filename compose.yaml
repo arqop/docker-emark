@@ -3,7 +3,7 @@ services:
     networks:
       emark_rpc_backend:
         ipv4_address: 10.240.36.2
-    image: ghcr.io/arqop/emark:v2.1.2.0
+    image: ghcr.io/arqop/emark:v2.1.2.0-arqop1
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
